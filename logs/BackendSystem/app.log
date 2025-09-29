@@ -1,0 +1,19 @@
+2025-09-26 09:48:23.969 [INFO] [] [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:24.001 [INFO] [] [main] com.laboratory.MainApplication - Starting MainApplication using Java 21.0.7 with PID 75880 (E:\IdeaProjects\backend-system\app\target\classes started by Administrator in E:\IdeaProjects\backend-system) | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:24.001 [INFO] [] [main] com.laboratory.MainApplication - The following 1 profile is active: "dev" | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.214 [INFO] [] [main] o.a.c.core.AprLifecycleListener - Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4]. | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.216 [INFO] [] [main] o.a.c.core.AprLifecycleListener - OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024] | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.223 [INFO] [] [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-9090"] | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.224 [INFO] [] [main] o.a.catalina.core.StandardService - Starting service [Tomcat] | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.224 [INFO] [] [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.46] | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.262 [INFO] [] [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.345 [INFO] [] [main] c.a.d.s.b.a.DruidDataSourceAutoConfigure - Init DruidDataSource | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:25.397 [INFO] [] [main] c.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:26.820 [INFO] [] [main] c.b.m.e.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@5bdd5689 | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:27.063 [INFO] [] [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-9090"] | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:27.077 [INFO] [] [main] com.laboratory.MainApplication - Started MainApplication in 3.54 seconds (process running for 3.877) | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:27.491 [INFO] [] [RMI TCP Connection(5)-10.33.73.220] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet' | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:27.492 [INFO] [] [RMI TCP Connection(5)-10.33.73.220] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet' | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:27.492 [INFO] [] [RMI TCP Connection(5)-10.33.73.220] o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:47.101 [INFO] [] [SpringApplicationShutdownHook] c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closing ... | uri= ip= method= uid= cost=ms
+2025-09-26 09:48:47.102 [INFO] [] [SpringApplicationShutdownHook] c.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed | uri= ip= method= uid= cost=ms

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.laboratory.infrastructure.mybatis.mapper.MenuMapper">
+    <select id="selectMenuPermissionsByUserId" parameterType="long" resultType="string">
+        SELECT DISTINCT m.permission
+        FROM sys_user u
+                 INNER JOIN sys_user_role ur ON u.id = ur.user_id
+                 INNER JOIN sys_role r ON ur.role_id = r.id
+                 INNER JOIN sys_role_menu rm ON r.id = rm.role_id
+                 INNER JOIN sys_menu m ON rm.menu_id = m.id
+        WHERE u.id = #{userId}
+          AND u.status = 1
+          AND u.deleted = 0
+          AND ur.deleted = 0
+          AND r.status = 1
+          AND r.deleted = 0
+          AND rm.deleted = 0
+          AND m.status = 1
+          AND m.deleted = 0
+    </select>
+    <select id="selectMenusByUserId" parameterType="long" resultType="com.laboratory.infrastructure.mybatis.domain.entity.Menu">
+        SELECT DISTINCT m.id,
+                        m.parent_id,
+                        m.type,
+                        m.title,
+                        m.icon,
+                        m.path,
+                        m.query,
+                        m.redirect,
+                        m.component,
+                        m.permission,
+                        m.order_num,
+                        m.visible,
+                        m.keep_alive,
+                        m.external,
+                        m.status
+        FROM sys_user u
+                 INNER JOIN sys_user_role ur ON u.id = ur.user_id
+                 INNER JOIN sys_role r ON ur.role_id = r.id
+                 INNER JOIN sys_role_menu rm ON r.id = rm.role_id
+                 INNER JOIN sys_menu m ON rm.menu_id = m.id
+        WHERE u.id = #{userId}
+          AND u.status = 1
+          AND u.deleted = 0
+          AND ur.deleted = 0
+          AND r.status = 1
+          AND r.deleted = 0
+          AND rm.deleted = 0
+          AND m.status = 1
+          AND m.deleted = 0
+        ORDER BY m.parent_id ASC,
+                 m.order_num ASC,
+                 m.id ASC
+    </select>
+    <select id="selectButtonPermsByUserIdAndPath" parameterType="map" resultType="string">
+        SELECT m_btn.permission
+        FROM sys_user u
+                 JOIN sys_user_role ur ON ur.user_id = u.id AND ur.deleted = 0
+                 JOIN sys_role r ON r.id = ur.role_id AND r.deleted = 0 AND r.status = 1
+                 JOIN sys_role_menu rm ON rm.role_id = r.id AND rm.deleted = 0
+                 JOIN sys_menu m_btn
+                      ON m_btn.id = rm.menu_id AND m_btn.deleted = 0 AND m_btn.status = 1 AND m_btn.type = 2
+                 JOIN sys_menu m_page
+                      ON m_page.id = m_btn.parent_id AND m_page.deleted = 0 AND m_page.status = 1 AND m_page.type = 1
+        WHERE u.id = #{userId}
+          AND u.deleted = 0
+          AND u.status = 1
+          AND m_page.path = #{menuPath}
+          AND m_btn.permission IS NOT NULL
+        GROUP BY m_btn.permission
+        ORDER BY MIN(m_btn.order_num) ASC, MIN(m_btn.id) ASC
+    </select>
+</mapper>
